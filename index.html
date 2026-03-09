@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Prenotazioni Musical Tra-la particella che non c'è</title>
+    <style>
+        body { font-family: Arial, sans-serif; }
+        .seat-map { display: grid; grid-template-columns: repeat(10, 1fr); gap: 5px; }
+        .seat { width: 30px; height: 30px; background-color: lightgrey; border: 1px solid #000; text-align: center; line-height: 30px; }
+        .booked { background-color: red; }
+    </style>
+</head>
+<body>
+    <h1>Prenotazioni Musical Tra-la particella che non c'è</h1>
+    
+    <h2>Admin Login</h2>
+    <form id="adminLogin">
+        <input type="password" placeholder="Password" required>
+        <button type="submit">Login</button>
+    </form>
+
+    <h2>Interactive Seat Map</h2>
+    <div class="seat-map" id="seatMap">
+        <!-- Javascript will populate the seats here -->
+    </div>
+
+    <h2>Public Booking Form</h2>
+    <form id="bookingForm">
+        <input type="text" placeholder="Your Name" required>
+        <input type="email" placeholder="Your Email" required>
+        <button type="submit">Book Seat</button>
+    </form>
+
+    <h2>Admin Section for Reservations</h2>
+    <form id="adminReservationForm">
+        <input type="text" placeholder="Institution Name" required>
+        <input type="text" placeholder="Number of Seats" required>
+        <button type="submit">Reserve Seats</button>
+    </form>
+
+    <script>
+        // Generate Seat Map
+        const seatMap = document.getElementById('seatMap');
+        for (let row = 1; row <= 17; row++) {
+            for (let seat = 1; seat <= 10; seat++) {
+                const seatElement = document.createElement('div');
+                seatElement.className = 'seat';
+                seatElement.innerText = `${row}-${seat}`;
+                seatElement.onclick = function() {
+                    this.classList.toggle('booked');
+                };
+                seatMap.appendChild(seatElement);
+            }
+        }
+    </script>
+</body>
+</html>
